@@ -1,0 +1,65 @@
+name: Bug report
+description: Something in Paste does not work as documented
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a bug. Search [existing issues](https://github.com/arvarik/paste/issues?q=is%3Aissue) first in case it has already been reported.
+
+        **Do not report security issues here.** Follow the [security policy](https://github.com/arvarik/paste/security/policy) to report vulnerabilities privately.
+
+        Remove any `X-Edit-Secret` values, API tokens, or private paste contents before submitting.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Describe what went wrong. Screenshots help for UI or diff layout bugs.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Create a Markdown paste with a fenced code block
+        2. Save and open the paste URL
+        3. Select Export with metadata
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Paste version
+      description: Release tag (for example `v1.4.0`) or commit hash (`git rev-parse --short HEAD`).
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: Deployment method
+      options:
+        - Docker image from ghcr.io
+        - Docker Compose (built from source)
+        - Native Go binary / go run
+        - pastectl CLI
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+      placeholder: Firefox 140 on macOS, container host on Ubuntu 24.04
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server logs or request ID
+      description: Include relevant server output or the `X-Request-ID` header value, with secrets redacted.
+      render: text

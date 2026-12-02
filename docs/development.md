@@ -6,8 +6,8 @@ Paste uses Go for the server and browser JavaScript for the interface. The produ
 
 Install these versions or newer compatible patch releases:
 
-- Go 1.26.6
-- Node.js 24.15.0
+- Go 1.26.11
+- Node.js 26 (`.nvmrc`)
 - npm
 - Docker with the Compose plugin
 

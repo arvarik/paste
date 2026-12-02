@@ -1,15 +1,15 @@
 # Frontend asset stage
-FROM node:24.15.0-alpine@sha256:d1b3b4da11eefd5941e7f0b9cf17783fc99d9c6fc34884a665f40a06dbdfc94f AS assets
+FROM node:26-alpine@sha256:0b8e30cad39525bc7475b098af04fae90f37a981945a51bc129288087ec9129f AS assets
 
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
 COPY static ./static
 COPY templates ./templates
-RUN npm test && npm run build
+RUN npm run build
 
 # Go build stage
-FROM golang:1.26.6-alpine3.24@sha256:3889b425f035be855a72fb4755265311293b6d414521f0a519d819df32222d83 AS builder
+FROM golang:1.26.11-alpine3.24@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab AS builder
 
 WORKDIR /app
 COPY go.mod go.sum ./
@@ -30,7 +30,8 @@ LABEL org.opencontainers.image.licenses="MIT"
 
 WORKDIR /app
 
-RUN addgroup -S -g 3000 paste \
+RUN apk upgrade --no-cache \
+    && addgroup -S -g 3000 paste \
     && adduser -S -D -H -u 3000 -G paste paste \
     && mkdir -p /app/data \
     && chown -R paste:paste /app

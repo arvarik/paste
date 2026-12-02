@@ -2,7 +2,7 @@ module github.com/arvarik/paste
 
 go 1.26.0
 
-toolchain go1.26.6
+toolchain go1.26.11
 
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0

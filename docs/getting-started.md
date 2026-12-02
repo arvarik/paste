@@ -29,8 +29,8 @@ Then open `http://localhost:9090`.
 
 Install these tools:
 
-- Go 1.26.6 or newer
-- Node.js 24.15.0 or newer
+- Go 1.26.11 or newer
+- Node.js 26 or newer (pinned in `.nvmrc`)
 - npm
 
 Build the frontend assets before you start the server.

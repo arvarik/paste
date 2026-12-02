@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest an improvement or capability for Paste
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing an idea. Please check [existing issues](https://github.com/arvarik/paste/issues?q=is%3Aissue) first to avoid duplicates.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe what you are trying to do and where Paste gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Explain how Paste should work, including any API, UI, or `pastectl` flags involved.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Current workaround
+      description: How are you handling this today, if at all?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Paste editor and viewer
+        - Diff workspace
+        - Markdown and syntax highlighting
+        - Search and command palette
+        - Revisions, export, and import
+        - API tokens and security
+        - pastectl backups and restore
+        - Docker and configuration
+        - Other
+    validations:
+      required: true
