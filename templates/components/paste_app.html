@@ -5,7 +5,7 @@
             <!-- Show sidebar: visible when sidebar is collapsed -->
 	            <button id="show-sidebar-paste"
 	                type="button" aria-controls="sidebar" aria-expanded="false"
-	                class="icon-action show-sidebar-btn hidden flex-shrink-0 p-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-dark-700 rounded-lg transition-colors"
+	                class="icon-action show-sidebar-btn hidden shrink-0 p-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-dark-700 rounded-lg transition-colors"
 	                aria-label="Show sidebar">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path>
@@ -14,7 +14,7 @@
             <!-- Hamburger: only visible on mobile -->
 	            <button id="mobile-menu-btn"
 	                type="button" aria-controls="sidebar" aria-expanded="false"
-	                class="icon-action sm:hidden flex-shrink-0 p-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-dark-700 rounded-lg transition-colors"
+	                class="icon-action sm:hidden shrink-0 p-2 text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-dark-700 rounded-lg transition-colors"
 	                aria-label="Open menu">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
@@ -24,14 +24,14 @@
 	            <div class="flex-1 flex items-center min-w-0">
 	                <label for="paste-title" class="sr-only">Paste title</label>
 	                <input type="text" id="paste-title"
-                    class="bg-transparent text-lg sm:text-2xl font-bold text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 outline-none w-full transition-colors focus:border-b border-primary-500 pb-1"
+                    class="bg-transparent text-lg sm:text-2xl font-bold text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 outline-hidden w-full transition-colors focus:border-b border-primary-500 pb-1"
                     placeholder="Untitled Paste..." autocomplete="off">
             </div>
-	        <div class="relative flex items-center gap-1 sm:gap-2 ml-2 sm:ml-4 flex-shrink-0">
+	        <div class="relative flex items-center gap-1 sm:gap-2 ml-2 sm:ml-4 shrink-0">
 	                <span id="lang-badge"
 	                    class="hidden lg:inline-flex px-2 py-1 text-[10px] font-bold uppercase tracking-wider rounded bg-primary-500/10 text-primary-600 dark:text-primary-400 border border-primary-500/20 cursor-default transition-all duration-200">TEXT</span>
                 <span id="status-badge"
-	                    class="hidden lg:inline-flex px-2 sm:px-3 py-1 text-[10px] sm:text-xs font-medium rounded-full bg-gray-100 dark:bg-dark-700 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-dark-600 shadow-sm transition-all duration-300"
+	                    class="hidden lg:inline-flex px-2 sm:px-3 py-1 text-[10px] sm:text-xs font-medium rounded-full bg-gray-100 dark:bg-dark-700 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-dark-600 shadow-xs transition-all duration-300"
                     style="display:none;">
                     Read Only
                 </span>
@@ -64,7 +64,7 @@
 	            </button>
 
 	            <div id="paste-more-actions"
-	                class="popover-surface opaque-popover hidden absolute right-0 top-full mt-2 w-52 rounded-xl border border-gray-200 p-2 shadow-xl dark:border-dark-700 lg:static lg:mt-0 lg:flex lg:w-auto lg:items-center lg:gap-1 lg:border-0 lg:!bg-transparent lg:p-0 lg:shadow-none">
+	                class="popover-surface opaque-popover hidden absolute right-0 top-full mt-2 w-52 rounded-xl border border-gray-200 p-2 shadow-xl dark:border-dark-700 lg:static lg:mt-0 lg:flex lg:w-auto lg:items-center lg:gap-1 lg:border-0 lg:bg-transparent! lg:p-0 lg:shadow-none">
 	                <button id="copy-btn"
 	                    type="button" aria-label="Copy content"
 	                    class="icon-action hidden w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm text-gray-700 hover:bg-primary-50 hover:text-primary-600 dark:text-gray-200 dark:hover:bg-primary-500/10 dark:hover:text-primary-400 lg:w-auto lg:p-2 lg:text-gray-500">
@@ -109,10 +109,10 @@
                     <!-- Trigger Button -->
 	                    <button type="button" id="lang-dropdown-btn"
 	                        aria-label="Select language" aria-haspopup="listbox" aria-expanded="false"
-	                        class="flex items-center justify-between w-20 min-[360px]:w-24 sm:w-32 pl-2 sm:pl-3 pr-2 py-2 text-sm border-gray-300 dark:border-dark-600 focus:outline-none focus:ring-1 focus:ring-primary-500 focus:border-primary-500 rounded-lg bg-white dark:bg-dark-700 text-gray-900 dark:text-white transition-colors border shadow-sm group">
+	                        class="flex items-center justify-between w-20 min-[360px]:w-24 sm:w-32 pl-2 sm:pl-3 pr-2 py-2 text-sm border-gray-300 dark:border-dark-600 focus:outline-hidden focus:ring-1 focus:ring-primary-500 focus:border-primary-500 rounded-lg bg-white dark:bg-dark-700 text-gray-900 dark:text-white transition-colors border shadow-xs group">
                         <span id="lang-dropdown-selected"
                             class="block truncate font-medium text-xs sm:text-sm">Markdown</span>
-                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-400 transition-colors flex-shrink-0"
+                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-400 group-hover:text-gray-500 dark:text-gray-400 dark:group-hover:text-gray-400 transition-colors shrink-0"
                             fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
                             </path>
@@ -136,7 +136,7 @@
                     <!-- Dropdown Menu: on mobile opens upward to avoid clipping -->
 	                    <div id="lang-dropdown-menu"
 	                        role="listbox" aria-label="Language" aria-hidden="true" inert
-	                        class="popover-surface hidden absolute z-50 mt-1 w-36 bg-white dark:bg-dark-800 max-h-60 rounded-xl py-1 text-base overflow-y-auto focus:outline-none sm:text-sm border border-gray-100 dark:border-dark-600 top-full right-0 sm:left-0 animate-fade-in custom-scrollbar pointer-events-auto origin-top">
+	                        class="popover-surface hidden absolute z-50 mt-1 w-36 bg-white dark:bg-dark-800 max-h-60 rounded-xl py-1 text-base overflow-y-auto focus:outline-hidden sm:text-sm border border-gray-100 dark:border-dark-600 top-full right-0 sm:left-0 animate-fade-in custom-scrollbar pointer-events-auto origin-top">
                         <!-- Options generated dynamically from the select -->
                     </div>
                 </div>
@@ -152,7 +152,7 @@
 
 	                <button id="save-btn"
 	                    type="button" aria-label="Save paste"
-	                    class="group relative px-3 sm:px-6 py-2 bg-primary-600 hover:bg-primary-500 text-white font-medium rounded-lg shadow-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none flex items-center gap-1.5 sm:gap-2 overflow-hidden"
+	                    class="group relative px-3 sm:px-6 py-2 bg-primary-600 hover:bg-primary-500 text-white font-medium rounded-lg shadow-xs transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:shadow-none flex items-center gap-1.5 sm:gap-2 overflow-hidden"
                     disabled>
                     <span class="relative z-10 flex items-center gap-1.5 sm:gap-2">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -170,7 +170,7 @@
         </header>
 
         <details id="paste-options" class="mx-3 sm:mx-10 mt-3 rounded-xl border border-gray-200 dark:border-dark-700 bg-white/70 dark:bg-dark-800/70">
-            <summary class="cursor-pointer select-none px-4 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500">
+            <summary class="cursor-pointer select-none px-4 py-2.5 text-sm font-semibold text-gray-700 dark:text-gray-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500">
                 Sharing and retention options
             </summary>
             <div class="grid grid-cols-1 gap-4 border-t border-gray-200 dark:border-dark-700 p-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -178,13 +178,13 @@
                     <label for="paste-tags" class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">Tags</label>
                     <input id="paste-tags" type="text" maxlength="2079" autocomplete="off" placeholder="api, example, draft"
                         aria-describedby="paste-tags-help"
-                        class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:border-dark-600 dark:bg-dark-700 dark:text-white">
+                        class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-hidden focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:border-dark-600 dark:bg-dark-700 dark:text-white">
                     <p id="paste-tags-help" class="mt-1 text-xs text-gray-500 dark:text-gray-400">Separate up to 32 tags with commas.</p>
                 </div>
                 <div>
                     <label for="paste-expires-at" class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-300">Expires at</label>
                     <input id="paste-expires-at" type="datetime-local"
-                        class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:border-dark-600 dark:bg-dark-700 dark:text-white dark:[color-scheme:dark]">
+                        class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 outline-hidden focus:border-primary-500 focus:ring-1 focus:ring-primary-500 dark:border-dark-600 dark:bg-dark-700 dark:text-white dark:[color-scheme:dark]">
                 </div>
                 <fieldset class="flex flex-col justify-center gap-3">
                     <legend class="sr-only">Paste behavior</legend>
@@ -198,10 +198,10 @@
                     </label>
                 </fieldset>
                 <div class="flex flex-wrap gap-2 border-t border-gray-200 pt-3 sm:col-span-2 lg:col-span-4 dark:border-dark-700">
-                    <button id="paste-metadata-export" type="button" class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-dark-600 dark:text-gray-200 dark:hover:bg-dark-700">
+                    <button id="paste-metadata-export" type="button" class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-dark-600 dark:text-gray-200 dark:hover:bg-dark-700">
                         Export options
                     </button>
-                    <button id="paste-metadata-import" type="button" class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-dark-600 dark:text-gray-200 dark:hover:bg-dark-700">
+                    <button id="paste-metadata-import" type="button" class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-dark-600 dark:text-gray-200 dark:hover:bg-dark-700">
                         Import options
                     </button>
                     <input id="paste-metadata-file" type="file" accept="application/json,.json" aria-label="Import paste options" class="sr-only" tabindex="-1">
@@ -210,7 +210,7 @@
         </details>
 
         <details id="paste-revisions" hidden class="mx-3 sm:mx-10 mt-3 rounded-xl border border-gray-200 bg-white/70 dark:border-dark-700 dark:bg-dark-800/70">
-            <summary class="cursor-pointer select-none px-4 py-2.5 text-sm font-semibold text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 dark:text-gray-200">
+            <summary class="cursor-pointer select-none px-4 py-2.5 text-sm font-semibold text-gray-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500 dark:text-gray-200">
                 Revision history
             </summary>
             <div id="paste-revision-list" class="max-h-48 space-y-1 overflow-y-auto border-t border-gray-200 p-3 text-sm dark:border-dark-700" aria-live="polite"></div>
@@ -226,7 +226,7 @@
                 </article>
                 <!-- Syntax Highlighted pre/code dump -->
 	                <pre id="code-viewer-pre"
-	                    class="result-surface hidden rounded-xl !m-0 !bg-[#1d1f21] border border-gray-800 p-6"><code id="code-viewer" class="language-none"></code></pre>
+	                    class="result-surface hidden rounded-xl m-0! bg-[#1d1f21]! border border-gray-800 p-6"><code id="code-viewer" class="language-none"></code></pre>
             </div>
 
             <!-- Edit Mode Editor (line numbers + textarea) -->
@@ -236,7 +236,7 @@
                 >1</div>
 	                <textarea id="paste-content"
 	                    aria-label="Paste content"
-                    class="block w-full h-full bg-transparent text-gray-800 dark:text-gray-300 text-sm sm:text-base leading-relaxed placeholder-gray-400 dark:placeholder-gray-600 outline-none resize-none font-mono custom-scrollbar py-4 pl-4 pr-3"
+                    class="block w-full h-full bg-transparent text-gray-800 dark:text-gray-300 text-sm sm:text-base leading-relaxed placeholder-gray-400 dark:placeholder-gray-600 outline-hidden resize-none font-mono custom-scrollbar py-4 pl-4 pr-3"
                     placeholder="Paste your code or text here..." spellcheck="false"></textarea>
             </div>
         </div>

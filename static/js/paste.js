@@ -486,7 +486,7 @@ function renderViewerContext() {
         const showLineNums = !['text', 'markdown'].includes(state.currentLang);
 
         // Base classes — Prism sets font-size, line-height, font-family via language class
-        elements.codeViewerPre.className = `result-surface language-${state.currentLang} rounded-xl !m-0 !bg-[#1d1f21] border border-gray-800`;
+        elements.codeViewerPre.className = `result-surface language-${state.currentLang} rounded-xl m-0! bg-[#1d1f21]! border border-gray-800`;
         elements.codeViewer.className = `language-${state.currentLang}`;
 
         // Reset inline styles from any previous render
@@ -565,8 +565,8 @@ export function initCustomSelect() {
     const options = Array.from(elements.langSelect.options);
     
     elements.langDropdownMenu.innerHTML = options.map(opt => `
-        <div role="option" tabindex="-1" aria-selected="false" class="lang-option group flex items-center gap-2 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-dark-600 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500" data-value="${opt.value}">
-            <div class="w-2 h-2 rounded-full ${getLangColorClasses(opt.value).dotClass} shadow-sm opacity-70 group-hover:opacity-100 transition-opacity"></div>
+        <div role="option" tabindex="-1" aria-selected="false" class="lang-option group flex items-center gap-2 px-3 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-dark-600 cursor-pointer transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-500" data-value="${opt.value}">
+            <div class="w-2 h-2 rounded-full ${getLangColorClasses(opt.value).dotClass} shadow-xs opacity-70 group-hover:opacity-100 transition-opacity"></div>
             ${opt.text}
         </div>
     `).join('');

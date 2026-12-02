@@ -13,6 +13,7 @@ All notable user- and operator-facing changes to Paste are documented here. The 
 
 ### Changed
 
+- Upgraded Tailwind CSS (`3.4.19` to `4.3.5` with CSS-first configuration via `@tailwindcss/cli`) and `jsdom` (`30.0.1` to `31.0.1`).
 - Standardized frontend builds on Node 26 (`engines.node >=26` and `.nvmrc`) and removed the duplicate `npm test` execution inside the Dockerfile asset stage.
 - Replaced QEMU-emulated multi-arch Docker publishing with native `linux/amd64` and `linux/arm64` runner builds, multi-arch manifest verification, SLSA provenance attestations, and automated `v*.*.*` GitHub Release publishing gated on `origin/main` ancestry.
 - Added Dependabot configuration for npm, Go modules, GitHub Actions, and Docker base images with weekly Monday runs, a 7-day cooldown, and grouped security updates.
