@@ -2,7 +2,7 @@
 
 A fast, private paste and diff workspace that you can run on your own server.
 
-[![Go 1.26.6](https://img.shields.io/badge/Go-1.26.6-00ADD8?style=flat-square&logo=go)](https://go.dev/)
+[![Go 1.26.11](https://img.shields.io/badge/Go-1.26.11-00ADD8?style=flat-square&logo=go)](https://go.dev/)
 [![Docker ready](https://img.shields.io/badge/Docker-ready-2496ED?style=flat-square&logo=docker)](https://www.docker.com/)
 [![MIT license](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 

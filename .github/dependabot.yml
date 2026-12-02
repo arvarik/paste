@@ -1,0 +1,75 @@
+# Dependabot opens update pull requests each Monday. GitHub reads this file
+# from the default branch, so it takes effect when it reaches `main`.
+#
+# `cooldown` waits a week after a release before proposing it. A hijacked
+# package version is usually found and pulled within days, so the wait keeps
+# most of them out of this repository.
+#
+# A security update ignores the cooldown and the schedule. The "Dependabot
+# security updates" setting turns them on, and the `*-security` groups below
+# bundle security updates per ecosystem instead of opening one PR per package.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    groups:
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+      production-dependencies:
+        dependency-type: production
+        update-types: [minor, patch]
+      npm-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 10
+    groups:
+      gomod-dependencies:
+        update-types: [minor, patch]
+      gomod-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  # Keep workflow actions up to date weekly.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+      actions-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  # Keep Dockerfile base images up to date weekly within the pinned Node 26 major.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      docker:
+        patterns: ["*"]
+    ignore:
+      - dependency-name: "node"
+        update-types: ["version-update:semver-major"]

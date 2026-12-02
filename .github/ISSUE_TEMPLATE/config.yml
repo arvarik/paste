@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/arvarik/paste/security/policy
+    about: Report security issues privately instead of opening a public issue
+  - name: Documentation
+    url: https://github.com/arvarik/paste/blob/main/docs/README.md
+    about: Read setup, configuration, API, operations, and security guides
