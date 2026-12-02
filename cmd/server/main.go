@@ -9,6 +9,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"net/url"
 	"os"
 	"os/signal"
 	"path/filepath"
@@ -19,14 +20,14 @@ import (
 	"github.com/arvarik/paste/internal/api"
 	"github.com/arvarik/paste/internal/auth"
 	"github.com/arvarik/paste/internal/config"
+	"github.com/arvarik/paste/internal/models"
 	"github.com/arvarik/paste/internal/storage"
+	"github.com/arvarik/paste/internal/util"
 )
 
 // buildVersion is set via -ldflags at build time (e.g. git short hash).
 // Falls back to a server-start timestamp so cache busting always works.
 var buildVersion string
-
-var tmpl *template.Template
 
 // templateData is passed to every template render.
 type templateData struct {
@@ -37,8 +38,14 @@ func init() {
 	if buildVersion == "" {
 		buildVersion = fmt.Sprintf("%x", time.Now().Unix())
 	}
-	tmpl = template.Must(template.ParseGlob("templates/*/*.html"))
-	tmpl = template.Must(tmpl.ParseFiles("templates/index.html"))
+}
+
+func loadTemplates(templatesDir string) (*template.Template, error) {
+	parsed, err := template.ParseGlob(filepath.Join(templatesDir, "*", "*.html"))
+	if err != nil {
+		return nil, err
+	}
+	return parsed.ParseFiles(filepath.Join(templatesDir, "index.html"))
 }
 
 func main() {
@@ -77,69 +84,12 @@ func main() {
 	storage.LoadCacheFromDisk()
 	storage.LoadDiffCacheFromDisk()
 
-	mux := http.NewServeMux()
+	templates, err := loadTemplates("templates")
+	if err != nil {
+		log.Fatalf("Failed to load templates: %v", err)
+	}
 
-	// Serve versioned static assets with immutable caching.
-	staticFS := http.StripPrefix("/static/dist/", http.FileServer(http.Dir("static/dist")))
-	mux.Handle("GET /static/dist/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Query().Get("v") == buildVersion {
-			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
-		} else {
-			w.Header().Set("Cache-Control", "no-cache")
-		}
-		staticFS.ServeHTTP(w, r)
-	}))
-	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
-		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		w.WriteHeader(http.StatusOK)
-		_, _ = w.Write([]byte("ok\n"))
-	})
-
-	// API routes
-	api.RegisterRoutes(mux)
-
-	// Frontend — serve the SPA for both the root and paste/diff view routes.
-	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/" && !strings.HasPrefix(r.URL.Path, "/paste/") && !strings.HasPrefix(r.URL.Path, "/diff/") {
-			http.NotFound(w, r)
-			return
-		}
-
-		data := templateData{Version: buildVersion}
-		var buf bytes.Buffer
-		if err := tmpl.ExecuteTemplate(&buf, "index.html", data); err != nil {
-			http.Error(w, "Error rendering template", http.StatusInternalServerError)
-			log.Printf("Template rendering error: %v", err)
-			return
-		}
-
-		htmlStr := buf.String()
-
-		// If it's a paste view, inject OpenGraph tags dynamically
-		if strings.HasPrefix(r.URL.Path, "/paste/") {
-			id := strings.TrimPrefix(r.URL.Path, "/paste/")
-			// Get paste metadata from cache
-			storage.GlobalCache.RLock()
-			paste, ok := storage.GlobalCache.Items[id]
-			storage.GlobalCache.RUnlock()
-
-			if ok && !paste.BurnAfterRead && (paste.ExpiresAt == nil || paste.ExpiresAt.After(time.Now())) {
-				// Build OG tags
-				ogTags := `
-    <meta property="og:title" content="` + html.EscapeString(paste.Title) + `">
-    <meta property="og:description" content="` + html.EscapeString(paste.Preview) + `">
-    <meta property="og:image" content="/api/pastes/` + id + `/preview.png">
-    <meta name="twitter:card" content="summary_large_image">
-</head>`
-				// Inject before </head>
-				htmlStr = strings.Replace(htmlStr, "</head>", ogTags, 1)
-			}
-		}
-
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		w.Header().Set("Cache-Control", "no-cache")
-		w.Write([]byte(htmlStr))
-	})
+	mux := newServerMux(templates, "static/dist", buildVersion)
 
 	middlewareConfig := api.DefaultHTTPMiddlewareConfig()
 	middlewareConfig.RateLimit.AnonymousPerIP = api.RateLimitPolicy{
@@ -193,6 +143,87 @@ func main() {
 	if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		log.Fatalf("Server failed: %v", err)
 	}
+}
+
+func newServerMux(templates *template.Template, staticDistDir, version string) *http.ServeMux {
+	mux := http.NewServeMux()
+
+	// Serve versioned static assets with immutable caching.
+	staticFS := http.StripPrefix("/static/dist/", http.FileServer(http.Dir(staticDistDir)))
+	mux.Handle("GET /static/dist/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Get("v") == version {
+			w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+		} else {
+			w.Header().Set("Cache-Control", "no-cache")
+		}
+		staticFS.ServeHTTP(w, r)
+	}))
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write([]byte("ok\n"))
+	})
+
+	// API routes
+	api.RegisterRoutes(mux)
+
+	// Frontend — serve the SPA for both the root and paste/diff view routes.
+	mux.HandleFunc("GET /", frontendHandler(templates, version))
+
+	return mux
+}
+
+func frontendHandler(templates *template.Template, version string) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/" && !strings.HasPrefix(r.URL.Path, "/paste/") && !strings.HasPrefix(r.URL.Path, "/diff/") {
+			http.NotFound(w, r)
+			return
+		}
+
+		data := templateData{Version: version}
+		var buf bytes.Buffer
+		if err := templates.ExecuteTemplate(&buf, "index.html", data); err != nil {
+			http.Error(w, "Error rendering template", http.StatusInternalServerError)
+			log.Printf("Template rendering error: %v", err)
+			return
+		}
+
+		htmlStr := buf.String()
+
+		// If it's a paste view, inject OpenGraph tags dynamically.
+		if strings.HasPrefix(r.URL.Path, "/paste/") {
+			id := strings.TrimPrefix(r.URL.Path, "/paste/")
+			if util.IsValidID(id) {
+				// Get paste metadata from cache.
+				storage.GlobalCache.RLock()
+				paste, ok := storage.GlobalCache.Items[id]
+				storage.GlobalCache.RUnlock()
+
+				if ok {
+					htmlStr = injectOpenGraphTags(htmlStr, paste, time.Now())
+				}
+			}
+		}
+
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-cache")
+		_, _ = w.Write([]byte(htmlStr))
+	}
+}
+
+// injectOpenGraphTags inserts escaped OpenGraph metadata before </head> for active non-burn pastes.
+func injectOpenGraphTags(htmlStr string, paste models.CachedPaste, now time.Time) string {
+	if paste.ID == "" || paste.BurnAfterRead || (paste.ExpiresAt != nil && !paste.ExpiresAt.After(now)) {
+		return htmlStr
+	}
+	safeID := html.EscapeString(url.PathEscape(paste.ID))
+	ogTags := `
+    <meta property="og:title" content="` + html.EscapeString(paste.Title) + `">
+    <meta property="og:description" content="` + html.EscapeString(paste.Preview) + `">
+    <meta property="og:image" content="/api/pastes/` + safeID + `/preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+</head>`
+	return strings.Replace(htmlStr, "</head>", ogTags, 1)
 }
 
 func purgeExpiredItems(ctx context.Context) {

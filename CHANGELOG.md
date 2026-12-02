@@ -6,6 +6,7 @@ All notable user- and operator-facing changes to Paste are documented here. The 
 
 ### Security
 
+- Fixed reflected XSS in OpenGraph `og:image` metadata injection on `/paste/{id}` by validating IDs before cache lookup and escaping canonical paste IDs with `html.EscapeString(url.PathEscape(...))` (resolving all CodeQL `go/reflected-xss` alerts).
 - Upgraded `dompurify` (`3.4.13` to `3.5.1`) and `marked` (`18.0.9` to `18.4.0`), and resolved transitive `undici`, `source-map-js`, and `postcss-selector-parser` advisories so `npm audit --audit-level=low` reports zero vulnerabilities.
 - Upgraded the Go toolchain to `1.26.11` (`golang:1.26.11-alpine3.24`), resolving 13 standard-library security advisories reported by `govulncheck` and Grype.
 - Upgraded the Dockerfile asset stage to Node 26 (`node:26-alpine`), added `apk upgrade --no-cache` to the Alpine runtime image, and switched container image scanning to Grype.
