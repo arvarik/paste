@@ -214,7 +214,7 @@ export function renderSidebarList(data, isGrouped, config) {
         controls.className = 'pt-3';
         const button = document.createElement('button');
         button.type = 'button';
-        button.className = 'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-wait disabled:opacity-60 dark:border-dark-600 dark:text-gray-200 dark:hover:bg-dark-700';
+        button.className = 'w-full rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-wait disabled:opacity-60 dark:border-dark-600 dark:text-gray-200 dark:hover:bg-dark-700';
         button.textContent = 'Load more';
         button.addEventListener('click', async () => {
             button.disabled = true;
@@ -244,7 +244,7 @@ export function createSidebarItem(item, config, animate = false) {
     const activeClasses = SIDEBAR_ACTIVE_CLASSES.join(' ');
     const inactiveClasses = SIDEBAR_INACTIVE_CLASSES.join(' ') + ' hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-200/50 dark:hover:bg-dark-700/50 hover:border-gray-300 dark:hover:border-dark-600';
     row.className = `group paste-item flex items-center rounded-lg text-sm transition-all duration-200 border ${isCurrent ? activeClasses : inactiveClasses}${animate ? ' animate-slide-in' : ''}`;
-    a.className = 'min-w-0 flex flex-1 items-center px-3 py-2 rounded-lg focus-visible:outline-none';
+    a.className = 'min-w-0 flex flex-1 items-center px-3 py-2 rounded-lg focus-visible:outline-hidden';
 
     const badge = config.badgeForItem(item);
     const preview = config.previewForItem(item);
@@ -272,7 +272,7 @@ export function createSidebarItem(item, config, animate = false) {
 
     const deleteBtn = document.createElement('button');
     deleteBtn.type = 'button';
-    deleteBtn.className = 'delete-btn opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity p-2 mr-1 flex-shrink-0 text-gray-400 hover:text-red-500 hover:bg-gray-300 dark:hover:bg-dark-600 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500';
+    deleteBtn.className = 'delete-btn opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity p-2 mr-1 shrink-0 text-gray-400 hover:text-red-500 hover:bg-gray-300 dark:hover:bg-dark-600 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-red-500';
     deleteBtn.setAttribute('aria-label', `Delete ${item.title}`);
     deleteBtn.innerHTML = '<svg aria-hidden="true" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>';
 
@@ -313,10 +313,10 @@ export function showDeleteConfirm(message) {
         const overlay = document.createElement('div');
         overlay.className = 'fixed inset-0 z-[100] flex items-center justify-center';
         overlay.innerHTML = `
-            <div class="absolute inset-0 bg-gray-900/40 dark:bg-black/60 backdrop-blur-sm"></div>
+            <div class="absolute inset-0 bg-gray-900/40 dark:bg-black/60 backdrop-blur-xs"></div>
             <div role="dialog" aria-modal="true" aria-labelledby="delete-dialog-title" aria-describedby="delete-dialog-description" class="app-dialog relative w-11/12 max-w-md rounded-2xl overflow-hidden p-6 transform scale-95 animate-modal-in">
                 <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center flex-shrink-0">
+                    <div class="w-10 h-10 rounded-full bg-red-500/10 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                     </div>
                     <div>
@@ -326,7 +326,7 @@ export function showDeleteConfirm(message) {
                 </div>
                 <div class="flex justify-end gap-3 mt-6">
                     <button id="delete-cancel" class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-dark-700 hover:bg-gray-200 dark:hover:bg-dark-600 rounded-lg transition-colors">Cancel</button>
-                    <button id="delete-confirm" class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-500 rounded-lg transition-colors shadow-sm">Delete</button>
+                    <button id="delete-confirm" class="px-4 py-2 text-sm font-medium text-white bg-red-600 hover:bg-red-500 rounded-lg transition-colors shadow-xs">Delete</button>
                 </div>
             </div>
         `;

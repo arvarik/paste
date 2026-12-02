@@ -48,8 +48,7 @@ await Promise.all([
 ]);
 
 execFileSync(process.execPath, [
-    resolve(projectDir, 'node_modules/tailwindcss/lib/cli.js'),
-    '--config', resolve(staticDir, 'tailwind.config.cjs'),
+    resolve(projectDir, 'node_modules/@tailwindcss/cli/dist/index.mjs'),
     '--input', resolve(staticDir, 'css/input.css'),
     '--output', resolve(outputDir, 'app.css'),
     '--minify'

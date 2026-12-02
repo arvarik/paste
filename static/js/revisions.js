@@ -68,13 +68,13 @@ export async function restoreItemRevision(
 }
 
 const VIEW_BUTTON_CLASSES = Object.freeze({
-    paste: 'rounded-md border border-gray-300 px-2.5 py-1 text-xs font-medium hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-dark-600 dark:hover:bg-dark-700',
-    diff: 'rounded-md border border-gray-300 px-2.5 py-1 text-xs font-medium hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-dark-600 dark:hover:bg-dark-700'
+    paste: 'rounded-md border border-gray-300 px-2.5 py-1 text-xs font-medium hover:bg-gray-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:border-dark-600 dark:hover:bg-dark-700',
+    diff: 'rounded-md border border-gray-300 px-2.5 py-1 text-xs font-medium hover:bg-gray-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-dark-600 dark:hover:bg-dark-700'
 });
 
 const RESTORE_BUTTON_CLASSES = Object.freeze({
-    paste: 'rounded-md bg-primary-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50',
-    diff: 'rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50'
+    paste: 'rounded-md bg-primary-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-primary-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50',
+    diff: 'rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-indigo-500 disabled:cursor-not-allowed disabled:opacity-50'
 });
 
 export function createRevisionRow({

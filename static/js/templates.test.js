@@ -125,8 +125,10 @@ test('dark interface text uses accessible contrast classes', async () => {
     const sources = await Promise.all(files.map((file) => readFile(file, 'utf8')));
     assert.doesNotMatch(sources.join('\n'), /dark:text-gray-500/);
 
-    const tailwindConfig = await readFile('static/tailwind.config.cjs', 'utf8');
-    assert.match(tailwindConfig, /400:\s*'#60a5fa'/);
+    const tailwindConfig = await readFile('static/css/input.css', 'utf8');
+    assert.match(tailwindConfig, /--color-primary-400:\s*#60a5fa;/);
+    assert.match(tailwindConfig, /@custom-variant\s+dark\s+\(&:where\(\.dark,\s*\.dark\s*\*\)\);/);
+    assert.match(tailwindConfig, /@plugin\s+["']@tailwindcss\/typography["'];/);
 
     const diffSource = await readFile('static/js/diff.js', 'utf8');
     assert.doesNotMatch(diffSource, /text-gray-400\/60/);
