@@ -8,7 +8,7 @@ require (
 	github.com/alecthomas/chroma/v2 v2.27.0
 	github.com/fogleman/gg v1.3.0
 	github.com/pmezard/go-difflib v1.0.0
-	golang.org/x/image v0.45.0
+	golang.org/x/image v0.48.0
 )
 
 require (
